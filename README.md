@@ -46,3 +46,39 @@ npm run build
 ```sh
 npm run lint
 ```
+
+## Local development with Docker
+
+### Prerequisites
+
+- Docker Desktop installed and running
+- `.env` file created (copy from `.env.example`) with real Supabase values
+
+### How it works
+
+Brief explanation: `Dockerfile.dev` runs the Vite dev server inside a container. `compose.yaml` uses Docker's `watch` mode to sync `./src` changes directly into the container (no rebuild needed) and auto-restarts on `package.json` / `vite.config.js` changes.
+
+### Commands
+
+- **Start** (builds image on first run, then starts with file watching):
+  ```sh
+  docker compose watch vuejs-dev
+  ```
+- **Stop** (`Ctrl+C` stops watch, then):
+  ```sh
+  docker compose down
+  ```
+- **View logs** (if running detached):
+  ```sh
+  docker compose logs -f vuejs-dev
+  ```
+
+### When to rebuild the image manually
+
+A rebuild (`docker compose build vuejs-dev`) is needed when:
+
+- `Dockerfile.dev` changes
+- Node version changes
+- You need to reset the container state
+
+After a rebuild, restart with `docker compose watch vuejs-dev` as usual. No rebuild is needed for changes inside `src/` — those are synced live.
