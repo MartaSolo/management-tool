@@ -12,6 +12,9 @@
     "lint": "run-s lint:*",
     "lint:oxlint": "oxlint . --fix",
     "lint:eslint": "eslint . --fix --cache",
+    "lint:ci": "run-s lint:ci:*",
+    "lint:ci:oxlint": "oxlint .",
+    "lint:ci:eslint": "eslint . --cache",
     "format": "prettier --write --experimental-cli src/",
     "supabase:init": "supabase init",
     "supabase:login": "supabase login",
@@ -19,7 +22,8 @@
     "db:migration:new": "supabase migration new",
     "db:reset": "supabase db reset --linked",
     "db:seed": "node --env-file=.env database/seed.js",
-    "supabase:types": "npx supabase gen types typescript --project-id uwzpnahwrqlmmnkncphk --schema public > database/types.ts"
+    "supabase:types": "npx supabase gen types typescript --project-id uwzpnahwrqlmmnkncphk --schema public > database/types.ts",
+    "prepare": "husky"
   },
   "dependencies": {
     "@formkit/vue": "^1.7.2",
@@ -49,7 +53,9 @@
     "eslint-config-prettier": "^10.1.8",
     "eslint-plugin-oxlint": "~1.42.0",
     "eslint-plugin-vue": "~10.7.0",
+    "husky": "^9.1.7",
     "jiti": "^2.6.1",
+    "lint-staged": "^16.4.0",
     "npm-run-all2": "^8.0.4",
     "oxlint": "~1.42.0",
     "prettier": "3.8.1",
@@ -62,6 +68,16 @@
     "vite": "^7.3.1",
     "vite-plugin-vue-devtools": "^8.0.5",
     "vue-tsc": "^3.2.4"
+  },
+  "lint-staged": {
+    "*.{ts,vue}": [
+      "oxlint --fix",
+      "eslint --fix",
+      "prettier --write"
+    ],
+    "*.{json,css,scss,md}": [
+      "prettier --write"
+    ]
   },
   "engines": {
     "node": "^20.19.0 || >=22.12.0"
