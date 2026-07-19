@@ -63,11 +63,12 @@ export const columns = (collabs: Ref<GroupedCollabs>): ColumnDef<TaskWithProject
     accessorKey: 'collaborators',
     header: () => h('div', { class: 'text-left' }, 'Collaborators'),
     cell: ({ row }) => {
+      const taskCollabs = collabs.value[row.original.id]
       return h(
         'div',
         { class: 'text-left font-medium h-20 flex items-center' },
-        collabs.value[row.original.id]
-          ? collabs.value[row.original.id].map((collab) => {
+        taskCollabs
+          ? taskCollabs.map((collab) => {
               return h(RouterLink, { to: `/users/${collab.username}` }, () => {
                 return h(Avatar, { class: 'hover:scale-110 transition-transform' }, () =>
                   h(AvatarImage, { src: collab.avatar_url || '' }),

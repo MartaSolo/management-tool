@@ -10,7 +10,7 @@ import type { Task, TaskWithProject } from '@/utils/supaQueries'
 export const useTasksStore = defineStore('tasks-store', () => {
   const tasks = ref<TaskWithProject | null>(null)
   const task = ref<Task | null>(null)
-  const loadTasks = useMemoize(async (id: string) => await tasksWithProjectsQuery)
+  const loadTasks = useMemoize(async (_id: string) => await tasksWithProjectsQuery)
   const loadTask = useMemoize(async (slug: string) => await taskQuery(slug))
 
   interface ValidateCacheParams {
@@ -72,7 +72,7 @@ export const useTasksStore = defineStore('tasks-store', () => {
   const updateTask = async () => {
     if (!task.value) return
 
-    const { projects, id, ...taskProperties } = task.value
+    const { projects: _projects, id: _id, ...taskProperties } = task.value
 
     await updateTaskQuery(taskProperties, task.value.id)
   }
